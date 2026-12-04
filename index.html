@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta charset="UTF-8" />
+    <!-- 폰 (docs/systems/23-mobile.md): 손가락으로 확대하지 않고, 노치 둘레까지 그린다 (가장자리 비우기면 안전 영역을 #game의 안쪽 여백으로 뺀다) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#2b2538" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="몽글섬" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <title>몽글섬</title>
+    <link rel="icon" type="image/png" href="./icons/icon-32.png" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #2b2538; overflow: hidden; }
+      /* 손가락으로 끌어도 화면이 밀리거나 커지지 않고, 꾹 눌러도 글자 고르기·메뉴가 뜨지 않게 */
+      html { touch-action: none; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+      body { position: fixed; inset: 0; touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+      /* 안쪽 여백 = 노치와 홈 막대를 피하는 안전 영역 (PC는 0). main.ts가 이 안에 맞춰 배율을 정한다. */
+      #game { box-sizing: border-box; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+      /* 화면 크기 "가득 채우기" (docs/systems/23-mobile.md 9-1): 안전 영역까지 그린다. 창과 HUD는 ui.css의 --safe-b로 홈 막대를 피한다 */
+      html.view-edge #game { padding: 0; }
+      /* 안전 영역을 재는 빈 칸 (ui/view.ts): 보이지 않고 누를 수 없다 */
+      #safe { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+      /* 게임 화면 한 장. 크기는 안에 든 캔버스가 정한다 (PC는 정수배, 손가락 모드는 화면을 꽉 채우는 배율: main.ts). */
+      #stage { position: relative; flex: none; line-height: 0; }
+      /* 확대할 때 브라우저가 부드럽게 보간하지 않도록 한다. */
+      #stage > canvas { image-rendering: pixelated; image-rendering: crisp-edges; display: block; }
+    </style>
+    <script type="module" crossorigin src="./assets/index-DsuZ3x94.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Di2sJeD3.css">
+  </head>
+  <body>
+    <div id="safe"></div>
+    <div id="game">
+      <div id="stage">
+        <!-- 창, 버튼, 글자가 올라가는 층 (src/ui/dom). 640x360 기준으로 배치하고 캔버스와 같은 배율로 확대한다. -->
+        <div id="ui"></div>
+      </div>
+    </div>
+  </body>
+</html>
